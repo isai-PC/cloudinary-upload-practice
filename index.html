@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>cloudinary-upload-practice</title>
+    <link rel="stylesheet" href="https://rsms.me/inter/inter.css" /> <!-- Inter -->
+    <script src="https://cdn.tailwindcss.com"></script> <!-- Tailwind CSS -->
+    <script defer src="main.js"></script>
+</head>
+
+<body class="bg-gradient-to-br from-indigo-100 via-white to-blue-100 min-h-screen flex flex-col font-sans">
+    <header class="w-full">
+        <nav class="bg-gray-800 shadow-md">
+            <div class="max-w-7xl mx-auto px-4">
+                <div class="flex items-center justify-between h-14">
+                    <a href="#" class="text-white font-semibold text-lg tracking-wide">
+                        APLICACIONES WEB
+                    </a>
+
+                    <div class="hidden md:flex">
+                        <ul class="flex space-x-6">
+                            <li>
+                                <a href="#" class="text-white font-medium hover:underline transition">
+                                    Home
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="flex-1 flex items-center justify-center px-4">
+        <div class="bg-white shadow-xl rounded-2xl p-8 w-full max-w-md space-y-6">
+            <h1 class="text-4xl font-bold text-gray-800 text-center">
+                Cloudinary básica
+            </h1>
+            <div>
+                <input type="file" id="inputfile" accept="image/*" data-cloudinary-field="image"
+                    onchange="previsualizar()"
+                    class="rounded-xl border-2 border-gray-200 border-dashed w-full p-4 hover:bg-indigo-100 transition">
+            </div>
+
+            <div id="ver" class="flex justify-center">
+                <img src="" alt="Imagen cargada desde Cloudinary" id="imagen"
+                    class="drop-zone w-full max-w-xs border-gray-300 mb-2 transition">
+            </div>
+            <div class="flex justify-center">
+                <button onclick="subirimg()" id="btnSubir" class="bg-blue-500 
+           hover:bg-blue-700 
+           disabled:bg-gray-400 
+           disabled:cursor-not-allowed 
+           disabled:opacity-60
+           text-white font-bold py-2 px-4 rounded shadow-md transition active:scale-95
+           flex items-center gap-2 justify-center" disabled>
+                    <!-- AGREGAR UN SPINNER -->
+                    <svg id="spinner" class="hidden animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg"
+                        fill="none" viewBox="0 0 24 24">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4">
+                        </circle>
+                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z"></path>
+                    </svg>
+
+                    <span id="textoSubir">Subir</span>
+                </button>
+            </div>
+        </div>
+    </main>
+</body>
+<style>
+    .drop-zone {
+        border: 2px dashed #ccc;
+        padding: 40px;
+        text-align: center;
+        cursor: pointer;
+        border-radius: 10px;
+        transition: 0.3s;
+    }
+    .drop-zone:hover {
+        border-color: #4f46e5;
+    }
+</style>
+
+</html>
